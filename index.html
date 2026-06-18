@@ -561,7 +561,7 @@
       </div>
 
       <!-- Form -->
-      <form onsubmit="handleSubmit(event)" class="card-flat fade-up" style="padding:2rem;transition-delay:0.1s;">
+      <form action="https://formspree.io/f/mjgdqonv" method="POST" class="card-flat fade-up" style="padding:2rem;transition-delay:0.1s;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
           <div>
             <label for="name" style="display:block;font-size:0.6875rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(249,243,239,0.4);margin-bottom:6px;">Name</label>
@@ -719,25 +719,6 @@
     document.getElementById('bar2').style.opacity   = '1';
     document.getElementById('bar3').style.transform = '';
   }
-
-  // ── form ──
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = document.getElementById('submit-btn');
-    btn.textContent = 'Sending…';
-    btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = 'Sent ✓';
-      document.getElementById('form-success').style.display = 'block';
-      e.target.reset();
-      setTimeout(() => {
-        btn.textContent = 'Send Request →';
-        btn.disabled = false;
-        document.getElementById('form-success').style.display = 'none';
-      }, 4000);
-    }, 900);
-  }
-
 
   // ── fade-in on scroll ──
   const observer = new IntersectionObserver((entries) => {
