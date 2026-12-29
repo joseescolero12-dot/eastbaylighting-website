@@ -237,6 +237,38 @@
       .job, .job:nth-of-type(even) { grid-template-columns: minmax(0,1fr); gap: 1.5rem; margin-bottom: 56px; }
       .job:nth-of-type(even) .job-photo { order: 0; }
     }
+
+    /* ── ev chargers ── */
+    .ev { padding: 72px 2rem 112px; }
+    .ev-inner { max-width: 1152px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 4rem; align-items: center; }
+    .ev-photo { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(9,19,28,0.5), 0 24px 60px -20px rgba(69,104,130,0.35); }
+    .ev-photo img { width: 100%; aspect-ratio: 7 / 8; object-fit: cover; display: block; }
+    .ev-glow { position: absolute; left: 56%; top: 28%; width: 60%; aspect-ratio: 1; margin: -30% 0 0 -30%; pointer-events: none; background: radial-gradient(circle, rgba(60,255,140,0.3) 0%, rgba(60,255,140,0.08) 35%, transparent 65%); animation: ev-pulse 3.6s ease-in-out infinite; }
+    @keyframes ev-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    .ev-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5rem 1.5rem 1.25rem; font-size: 0.875rem; font-weight: 600; background: linear-gradient(to top, rgba(9,19,28,0.9), transparent); }
+    .ev h2 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; text-wrap: balance; }
+    .ev-lead { font-size: 1rem; line-height: 1.7; color: rgba(249,243,239,0.85); margin-bottom: 2rem; max-width: 520px; }
+    .ev .dimmer { display: block; margin: 0; }
+    .ev .dimmer label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.9375rem; }
+    .ev .dimmer output { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: #F9F3EF; white-space: nowrap; }
+    .ev-row { margin-top: 1.25rem; }
+    .ev-row div:first-child { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; margin-bottom: 8px; }
+    .ev-row strong { white-space: nowrap; font-weight: 700; }
+    .ev-bar { height: 12px; border-radius: 6px; background: rgba(69,104,130,0.28); overflow: hidden; }
+    .ev-bar span { display: block; height: 100%; border-radius: 6px; transform-origin: left; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
+    .ev-verdict { margin-top: 1.5rem; font-size: 1rem; font-weight: 600; line-height: 1.6; min-height: 3.2em; }
+    .ev-note { font-size: 0.8125rem; line-height: 1.6; color: rgba(249,243,239,0.78); margin: 0.5rem 0 1.75rem; }
+    .ev-note a { color: #D2C1B6; }
+    .ev-note a:hover { color: #F9F3EF; }
+    .ev-note a:focus-visible { outline: 2px solid #D2C1B6; outline-offset: 2px; }
+    .ev-note a:active { opacity: 0.8; }
+    @media (max-width: 860px) {
+      .ev { padding: 40px 2rem 88px; }
+      .ev-inner { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+      .ev-photo { max-width: 460px; }
+      .ev .dimmer { display: block; order: 0; margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ev-glow { animation: none; } .ev-bar span { transition: none; } }
   </style>
 </head>
 <body>
@@ -387,6 +419,33 @@
 
 
 <!-- ══════════════════════════════
+     EV CHARGERS
+══════════════════════════════ -->
+<section id="ev" class="ev">
+  <div class="ev-inner">
+    <figure class="ev-photo fade-up">
+      <img loading="lazy" decoding="async" src="Brand_assets/ev-charger-glow.webp" alt="Wall-mounted EV charger with a green light and a neatly coiled cable" />
+      <div class="ev-glow" aria-hidden="true"></div>
+      <figcaption>One of our EV charger jobs</figcaption>
+    </figure>
+    <div class="fade-up">
+      <h2>Charge your car at home while you sleep.</h2>
+      <p class="ev-lead">We install Level 1 and Level 2 home charging stations. See how long your daily drive takes to recharge on each.</p>
+      <div class="dimmer">
+        <label for="ev-miles"><span>Miles you drive in a day</span><output id="ev-miles-out" for="ev-miles">60 miles</output></label>
+        <input id="ev-miles" type="range" min="10" max="150" step="5" value="60" />
+      </div>
+      <div class="ev-row"><div><span>Level 1, standard outlet</span><strong id="ev-l1">12 hours</strong></div><div class="ev-bar"><span id="ev-b1" style="background:#6E8FA8;transform:scaleX(.4);"></span></div></div>
+      <div class="ev-row"><div><span>Level 2, home charger</span><strong id="ev-l2">2 hr 24 min</strong></div><div class="ev-bar"><span id="ev-b2" style="background:#4BE38A;transform:scaleX(.08);"></span></div></div>
+      <p class="ev-verdict" id="ev-verdict" aria-live="polite">That is more than one night on a standard outlet. Level 2 is worth a look.</p>
+      <p class="ev-note">Estimates use U.S. Department of Energy averages: about 5 miles of range per hour on Level 1 and 25 on Level 2. Your car and charger may differ. <a href="https://afdc.energy.gov/fuels/electricity-stations" target="_blank" rel="noopener">See the source</a></p>
+      <a href="#contact" class="btn-sand" id="ev-cta" style="text-decoration:none;">Get an EV Charger Estimate</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
      INTRO STATEMENT
 ══════════════════════════════ -->
 <section style="padding:80px 2rem;text-align:center;">
@@ -415,7 +474,7 @@
       </p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(262px,100%),1fr));gap:1.25rem;">
 
       <!-- Card -->
       <div class="card fade-up" style="padding:0;overflow:hidden;">
@@ -490,6 +549,36 @@
           </div>
           <h3 style="font-size:1.0625rem;font-weight:600;margin-bottom:0.5rem;">EV Charger Installation</h3>
           <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">Level 1 &amp; Level 2 home charging stations. Quick, code-compliant installs for all major EV brands.</p>
+        </div>
+      </div>
+
+      <div class="card fade-up" style="padding:0;overflow:hidden;transition-delay:0.2s;">
+        <div style="position:relative;height:190px;overflow:hidden;flex-shrink:0;">
+          <img loading="lazy" decoding="async" src="Brand_assets/standby-generator.jpg" alt="Standby generator"
+            style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;filter:saturate(0.85) brightness(0.75);" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom, transparent 25%, rgba(11,22,33,0.65) 65%, rgba(11,22,33,1) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="padding:1.5rem 1.75rem 1.75rem;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(210,193,182,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D2C1B6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M12.5 9.5L10 13h4l-2.5 3.5M6 18v2M18 18v2"/></svg>
+          </div>
+          <h3 style="font-size:1.0625rem;font-weight:600;margin-bottom:0.5rem;">Generator Installation</h3>
+          <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">Standby generator installation and wiring, so your property has backup power when the grid goes down.</p>
+        </div>
+      </div>
+
+      <div class="card fade-up" style="padding:0;overflow:hidden;transition-delay:0.2s;">
+        <div style="position:relative;height:190px;overflow:hidden;flex-shrink:0;">
+          <img loading="lazy" decoding="async" src="Brand_assets/pool-controls.jpg" alt="Pool equipment controls"
+            style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;filter:saturate(0.85) brightness(0.75);" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom, transparent 25%, rgba(11,22,33,0.65) 65%, rgba(11,22,33,1) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="padding:1.5rem 1.75rem 1.75rem;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(210,193,182,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D2C1B6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c1.5 0 1.5 1.2 3 1.2S7.500 15 9 15s1.500 1.200 3 1.200S13.500 15 15 15s1.500 1.200 3 1.200S19.500 15 21 15M3 19.500c1.500 0 1.500 1.200 3 1.200s1.500-1.200 3-1.200 1.500 1.200 3 1.200 1.500-1.200 3-1.200 1.500 1.200 3 1.200 1.500-1.200 3-1.200M8 12V5a2 2 0 014 0M16 12V5"/></svg>
+          </div>
+          <h3 style="font-size:1.0625rem;font-weight:600;margin-bottom:0.5rem;">Pool Wiring</h3>
+          <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">Power for pool equipment and controls, plus covered outdoor outlets.</p>
         </div>
       </div>
 
@@ -730,6 +819,8 @@
             <option>Panel Upgrade — 400A Commercial</option>
             <option>Panel Upgrade — 800A Industrial</option>
             <option>EV Charger Installation</option>
+            <option>Generator Installation</option>
+            <option>Pool Wiring</option>
             <option>Smart Home / Automation</option>
             <option>Other</option>
           </select>
@@ -791,7 +882,9 @@
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Residential Wiring</a></li>
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Commercial Electrical</a></li>
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Panel Upgrades</a></li>
-          <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">EV Charger Installation</a></li>
+          <li><a href="#ev" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">EV Charger Installation</a></li>
+          <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Generator Installation</a></li>
+          <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Pool Wiring</a></li>
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Smart Home &amp; Automation</a></li>
         </ul>
       </div>
@@ -856,6 +949,27 @@
   ['pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(e => dimmer.addEventListener(e, loadDayPhoto, { passive: true }));
   window.addEventListener('load', () => setTimeout(loadDayPhoto, 800)); // ready before the first slide
   dimmer.addEventListener('input', () => { loadDayPhoto(); dayPhoto.style.opacity = 1 - dimmer.value / 100; });
+
+  // ── ev charging time: DOE averages, 5 and 25 miles of range per hour ──
+  const evMiles = document.getElementById('ev-miles');
+  const evTime = h => {
+    const m = Math.round(h * 60), hr = Math.floor(m / 60), min = m % 60;
+    if (!hr) return min + ' min';
+    return min ? hr + ' hr ' + min + ' min' : hr + (hr === 1 ? ' hour' : ' hours');
+  };
+  function updateEv() {
+    const miles = +evMiles.value, l1 = miles / 5, l2 = miles / 25, set = (id, t) => { document.getElementById(id).textContent = t; };
+    set('ev-miles-out', miles + ' miles');
+    set('ev-l1', evTime(l1)); set('ev-l2', evTime(l2));
+    document.getElementById('ev-b1').style.transform = 'scaleX(' + l1 / 30 + ')';
+    document.getElementById('ev-b2').style.transform = 'scaleX(' + l2 / 30 + ')';
+    set('ev-verdict', l1 <= 10
+      ? 'A standard outlet can keep up overnight. Level 2 gets you there sooner.'
+      : 'That is more than a 10-hour night on a standard outlet. Level 2 is worth a look.');
+  }
+  evMiles.addEventListener('input', updateEv);
+  updateEv();
+  document.getElementById('ev-cta').addEventListener('click', () => { document.getElementById('service').value = 'EV Charger Installation'; });
 
   // ── nav scroll ──
   const nav = document.getElementById('nav');
