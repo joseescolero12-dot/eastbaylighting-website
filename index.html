@@ -167,15 +167,8 @@
       #call-bar a { flex: 1; justify-content: center; padding: 15px 8px; font-size: 0.75rem; text-decoration: none; white-space: nowrap; }
       body { padding-bottom: 76px; }
     }
-    /* ── recent work ── */
-    .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; }
-    .work-item { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(210,193,182,0.14); background: rgba(27,60,83,0.22); }
-    .work-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-    .work-item figcaption { padding: 1.25rem 1.5rem 1.5rem; }
-    .work-item h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.4rem; }
-    .work-item p { font-size: 0.875rem; line-height: 1.65; color: rgba(249,243,239,0.78); }
-    .work-item .eyebrow { display: block; margin-bottom: 4px; }
     /* ── hero ── */
+    #pool, #generators, #ev { scroll-margin-top: 88px; }
     .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #09131C; isolation: isolate; }
     .hero-photo, .hero-photo picture, .hero-shade { position: absolute; inset: 0; z-index: 0; }
     .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
@@ -225,8 +218,8 @@
 
     /* ── featured jobs ── */
     .job { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 3.5rem; align-items: center; margin-bottom: 72px; }
-    .job:nth-of-type(even) .job-photo { order: 2; }
-    .job:nth-of-type(even) { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+    .job.flip .job-photo { order: 2; }
+    .job.flip { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
     .job-photo { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(9,19,28,0.5), 0 24px 60px -20px rgba(69,104,130,0.35); }
     .job-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
     .job h3 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin: 8px 0 1.5rem; text-wrap: balance; }
@@ -234,8 +227,8 @@
     .job dd { font-size: 1rem; line-height: 1.7; color: rgba(249,243,239,0.85); margin: 0 0 1.25rem; }
     .job dd:last-child { margin-bottom: 0; }
     @media (max-width: 860px) {
-      .job, .job:nth-of-type(even) { grid-template-columns: minmax(0,1fr); gap: 1.5rem; margin-bottom: 56px; }
-      .job:nth-of-type(even) .job-photo { order: 0; }
+      .job, .job.flip { grid-template-columns: minmax(0,1fr); gap: 1.5rem; margin-bottom: 56px; }
+      .job.flip .job-photo { order: 0; }
     }
 
     /* ── ev chargers ── */
@@ -269,6 +262,68 @@
       .ev .dimmer { display: block; order: 0; margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .ev-glow { animation: none; } .ev-bar span { transition: none; } }
+
+    /* ── pool wiring ── */
+    .pool { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 3.5rem; align-items: center; margin-bottom: 88px; }
+    .pool-view { border-radius: 14px; overflow: hidden; background: #0D1E2C; border: 1px solid rgba(210,193,182,0.14); box-shadow: 0 2px 6px rgba(9,19,28,0.5), 0 24px 60px -20px rgba(69,104,130,0.35); }
+    .pool-stage { overflow: hidden; aspect-ratio: 4 / 3; }
+    .pool-zoom { width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .pool-zoom img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+    .spot span { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 6px; border-radius: 50%; background: #0D1E2C; color: #F9F3EF; border: 2px solid #D2C1B6; font-size: 0.875rem; font-weight: 700; box-shadow: 0 2px 12px rgba(9,19,28,0.6); transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); }
+    .spot:hover span { transform: scale(1.12); }
+    .spot:active span { transform: scale(0.94); }
+    .spot:focus-visible { outline: 3px solid #F9F3EF; outline-offset: -2px; }
+    .spot[aria-pressed="true"] span { background: #D2C1B6; color: #0D1E2C; border-color: #0D1E2C; }
+    .pool-info { padding: 1.25rem 1.5rem 1.5rem; min-height: 8.25rem; }
+    .pool-info h4 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .pool-info p { font-size: 0.9375rem; line-height: 1.65; color: rgba(249,243,239,0.85); }
+    .feature h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin: 8px 0 1rem; text-wrap: balance; }
+    .feature-lead { font-size: 1rem; line-height: 1.7; color: rgba(249,243,239,0.85); margin-bottom: 1.25rem; }
+    .feature-note { font-size: 0.8125rem; line-height: 1.6; color: rgba(249,243,239,0.78); margin-bottom: 1.75rem; }
+    .feature-note a, .hero-jump a { color: #D2C1B6; text-decoration: underline; text-underline-offset: 3px; }
+    .feature-note a:hover, .hero-jump a:hover { color: #F9F3EF; }
+    .feature-note a:focus-visible, .hero-jump a:focus-visible { outline: 2px solid #D2C1B6; outline-offset: 2px; }
+    .feature-note a:active, .hero-jump a:active { opacity: 0.8; }
+    .hero-jump { margin-top: 0.75rem; font-size: 0.875rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+    .hero-jump a { padding: 6px 0; }
+
+    /* phones: services as short text cards, the job photos are already above */
+    @media (max-width: 640px) { #services .card > div:first-child:has(img) { display: none; } #services .card > div { padding: 1.25rem 1.5rem !important; } #services .card > div > div:first-child { margin-bottom: 0.75rem !important; } }
+
+    /* ── generator ── */
+    .gen { padding: 40px 2rem 72px; }
+    .gen-inner { max-width: 1152px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,6fr) minmax(0,6fr); gap: 4rem; align-items: center; }
+    .gen-photo { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(9,19,28,0.5), 0 24px 60px -20px rgba(69,104,130,0.35); }
+    .gen-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .gen-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5rem 1.5rem 1.25rem; font-size: 0.875rem; font-weight: 600; background: linear-gradient(to top, rgba(9,19,28,0.92), transparent); }
+    .gen-steps { list-style: none; margin: 0; }
+    .gen-steps li { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 1.25rem; align-items: center; padding: 0.875rem 0; border-top: 1px solid rgba(210,193,182,0.14); font-size: 1rem; line-height: 1.55; }
+    .gen-steps li:last-child { border-bottom: 1px solid rgba(210,193,182,0.14); }
+    .gen-steps svg { width: 64px; height: 52px; display: block; }
+    .gen-steps strong { display: block; font-weight: 600; }
+    .gen-steps li > div { color: rgba(249,243,239,0.82); font-size: 0.9375rem; }
+    .gen-steps strong { color: #F9F3EF; font-size: 1rem; }
+    .gen.play .gen-steps li { animation: gen-step 0.7s ease both; }
+    .gen.play .gen-steps li:nth-child(2) { animation-delay: 0.9s; }
+    .gen.play .gen-steps li:nth-child(3) { animation-delay: 1.8s; }
+    .gen.play .win-off { animation: gen-out 0.9s steps(1) both; }
+    .gen.play .win-on { animation: gen-in 0.9s ease 2.3s both; }
+    @keyframes gen-step { from { opacity: 0.12; } to { opacity: 1; } }
+    @keyframes gen-out { 0% { opacity: 1; } 35% { opacity: 0.1; } 50% { opacity: 1; } 65%, 100% { opacity: 0; } }
+    @keyframes gen-in { from { opacity: 0; } to { opacity: 1; } }
+    .win-off { opacity: 0; }
+    @media (max-width: 860px) {
+      .pool, .gen-inner { grid-template-columns: minmax(0,1fr); gap: 1.75rem; }
+      .pool { margin-bottom: 64px; gap: 0; justify-items: start; }
+      .pool > div:last-child { display: contents; }
+      .pool-view { order: 1; width: 100%; margin-bottom: 1.25rem; }
+      .pool .feature-note { order: 2; }
+      .pool .btn-sand { order: 3; }
+      .gen { padding: 16px 2rem 56px; }
+      .pool-info { padding: 1rem 1.25rem 1.25rem; min-height: 9.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pool-zoom, .spot span { transition: none; } .gen.play * { animation: none !important; } }
   </style>
 </head>
 <body>
@@ -341,6 +396,7 @@
         <a href="#work" class="btn-ghost" style="text-decoration:none;">See Our Work</a>
       </div>
       <p class="hero-facts">Licensed &amp; insured. Based in Suffolk County, NY. Established 2024.</p>
+      <p class="hero-jump"><a href="#pool">Pool wiring</a><a href="#generators">Generators</a><a href="#ev">EV chargers</a></p>
     </div>
 
     <div class="hero-side">
@@ -367,6 +423,26 @@
       <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:700;letter-spacing:-0.03em;line-height:1.2;">See the work for yourself.</h2>
       <p style="font-size:1rem;color:rgba(249,243,239,0.82);line-height:1.7;margin-top:16px;">Every job here is our own. We tell you what was needed and what we did, so you can judge the work yourself.</p>
     </div>
+    <article class="pool feature fade-up" id="pool">
+      <div class="pool-view">
+        <div class="pool-stage"><div class="pool-zoom" id="pool-zoom">
+          <img loading="lazy" decoding="async" src="Brand_assets/pool-board.webp" alt="Pool electrical board with a panel, pool controls, covered outlets and a transformer" />
+          <button type="button" class="spot" style="left:30.4%;top:45.7%;" aria-pressed="true" aria-label="1. The panel" data-title="The panel" data-text="Power for the pool equipment starts here. Conduit carries the wiring from this panel to the outlets."><span>1</span></button>
+          <button type="button" class="spot" style="left:68.5%;top:37%;" aria-pressed="false" aria-label="2. The pool controls" data-title="The pool controls" data-text="The control box is mounted at eye level on the same board, with a cover that closes over it."><span>2</span></button>
+          <button type="button" class="spot" style="left:52.5%;top:73.2%;" aria-pressed="false" aria-label="3. The covered outlets" data-title="The covered outlets" data-text="Each outdoor outlet sits under its own cover. Safety groups advise covering outdoor outlets to keep them dry."><span>3</span></button>
+          <button type="button" class="spot" style="left:76.1%;top:80%;" aria-pressed="false" aria-label="4. The transformer" data-title="The transformer" data-text="A transformer lowers the voltage. On pools, that is commonly for the lights."><span>4</span></button>
+        </div></div>
+        <div class="pool-info" aria-live="polite"><h4 id="pool-title">The panel</h4><p id="pool-text">Power for the pool equipment starts here. Conduit carries the wiring from this panel to the outlets.</p></div>
+      </div>
+      <div>
+        <p class="eyebrow">Pool wiring</p>
+        <h3>The part of your pool most people never see.</h3>
+        <p class="feature-lead">This is one of our jobs. Tap a number to see what each part does.</p>
+        <p class="feature-note">The U.S. Consumer Product Safety Commission advises having an electrician qualified in pool and spa work inspect and upgrade your pool. <a href="https://www.cpsc.gov/Newsroom/News-Releases/2003/Dont-Swim-With-Shocks-CPSC-American-Red-Cross-Warn-of-Electrocutions-in-Swimming-Pools-Hot-Tubs-and-Spas" target="_blank" rel="noopener">Read the advice</a></p>
+        <a href="#contact" class="btn-sand" data-service="Pool Wiring" style="text-decoration:none;">Get a Pool Wiring Estimate</a>
+      </div>
+    </article>
+
     <article class="job fade-up">
       <div class="job-photo"><img loading="lazy" decoding="async" src="Brand_assets/office-reception.jpg" alt="Dental office reception with pendant lights and square LED ceiling lights" style="object-position:center;" /></div>
       <div>
@@ -378,7 +454,7 @@
         </dl>
       </div>
     </article>
-    <article class="job fade-up">
+    <article class="job flip fade-up">
       <div class="job-photo"><img loading="lazy" decoding="async" src="Brand_assets/built-in-shelves.jpg" alt="Built-in shelves with a light in each opening" style="object-position:center;" /></div>
       <div>
         <p class="eyebrow">Residential</p>
@@ -400,20 +476,31 @@
         </dl>
       </div>
     </article>
-    <div class="work-grid">
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/patio-pavilion.jpg" alt="Patio pavilion with ceiling fans and post lights" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Pavilion fans and lighting</h3><p>The pavilion was too dark to use comfortably at night. We installed lighting that makes it a welcoming space after sunset.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/standby-generator.jpg" alt="Standby generator beside a garden" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Standby generator</h3><p>A Generac standby generator, set on its own pad to provide backup power for the property.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/pool-controls.jpg" alt="Pool equipment controls and outdoor outlets" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Pool equipment power</h3><p>Pool controls, a transformer and covered outdoor outlets, neatly mounted together beside the equipment.</p></figcaption>
-      </figure>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     GENERATORS
+══════════════════════════════ -->
+<section id="generators" class="gen feature">
+  <div class="gen-inner">
+    <div class="fade-up">
+      <p class="eyebrow">Generators</p>
+      <h3>The power goes out. Your lights come back on.</h3>
+      <p class="feature-lead">Here is what an automatic standby generator does in an outage.</p>
+      <ol class="gen-steps">
+        <li><svg viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M6 24L32 5l26 19M11 21v27h42V21" stroke="#D2C1B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#6E8FA8" stroke-width="1.5"><rect x="18" y="27" width="11" height="11" rx="1"/><rect x="35" y="27" width="11" height="11" rx="1"/></g><g class="win-off" fill="#FFC98A"><rect x="18" y="27" width="11" height="11" rx="1"/><rect x="35" y="27" width="11" height="11" rx="1"/></g></svg><div><strong>Utility power fails</strong>The house goes dark.</div></li>
+        <li><svg viewBox="0 0 64 52" fill="none" aria-hidden="true"><rect x="8" y="15" width="48" height="27" rx="4" stroke="#D2C1B6" stroke-width="2"/><path d="M6 47h52" stroke="#6E8FA8" stroke-width="2" stroke-linecap="round"/><path d="M34 19l-8 11h11l-7 8" stroke="#FFC98A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>The generator starts by itself</strong>You don't have to go outside.</div></li>
+        <li><svg viewBox="0 0 64 52" fill="none" aria-hidden="true"><path d="M6 24L32 5l26 19M11 21v27h42V21" stroke="#D2C1B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#6E8FA8" stroke-width="1.5"><rect x="18" y="27" width="11" height="11" rx="1"/><rect x="35" y="27" width="11" height="11" rx="1"/></g><g class="win-on" fill="#FFC98A"><rect x="18" y="27" width="11" height="11" rx="1"/><rect x="35" y="27" width="11" height="11" rx="1"/></g></svg><div><strong>A transfer switch connects your home</strong>When utility power returns, it switches you back.</div></li>
+      </ol>
+      <p class="feature-note" style="margin-top:1rem;">What stays on depends on the size of the generator and how it is wired.</p>
+      <a href="#contact" class="btn-sand" data-service="Generator Installation" style="text-decoration:none;">Get a Generator Estimate</a>
     </div>
+    <figure class="gen-photo fade-up">
+      <img loading="lazy" decoding="async" src="Brand_assets/generator-photo.webp" alt="Generac standby generator on its own pad beside a garden" />
+      <figcaption>One of our jobs: a standby generator on its own pad</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -439,7 +526,7 @@
       <div class="ev-row"><div><span>Level 2, home charger</span><strong id="ev-l2">2 hr 24 min</strong></div><div class="ev-bar"><span id="ev-b2" style="background:#4BE38A;transform:scaleX(.08);"></span></div></div>
       <p class="ev-verdict" id="ev-verdict" aria-live="polite">That is more than one night on a standard outlet. Level 2 is worth a look.</p>
       <p class="ev-note">Estimates use U.S. Department of Energy averages: about 5 miles of range per hour on Level 1 and 25 on Level 2. Your car and charger may differ. <a href="https://afdc.energy.gov/fuels/electricity-stations" target="_blank" rel="noopener">See the source</a></p>
-      <a href="#contact" class="btn-sand" id="ev-cta" style="text-decoration:none;">Get an EV Charger Estimate</a>
+      <a href="#contact" class="btn-sand" id="ev-cta" data-service="EV Charger Installation" style="text-decoration:none;">Get an EV Charger Estimate</a>
     </div>
   </div>
 </section>
@@ -883,8 +970,8 @@
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Commercial Electrical</a></li>
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Panel Upgrades</a></li>
           <li><a href="#ev" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">EV Charger Installation</a></li>
-          <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Generator Installation</a></li>
-          <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Pool Wiring</a></li>
+          <li><a href="#generators" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Generator Installation</a></li>
+          <li><a href="#pool" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Pool Wiring</a></li>
           <li><a href="#services" style="font-size:0.8125rem;color:rgba(249,243,239,0.78);text-decoration:none;">Smart Home &amp; Automation</a></li>
         </ul>
       </div>
@@ -969,7 +1056,24 @@
   }
   evMiles.addEventListener('input', updateEv);
   updateEv();
-  document.getElementById('ev-cta').addEventListener('click', () => { document.getElementById('service').value = 'EV Charger Installation'; });
+  // estimate buttons pick the matching service in the form
+  document.querySelectorAll('[data-service]').forEach(el => el.addEventListener('click', () => { document.getElementById('service').value = el.dataset.service; }));
+
+  // ── pool photo: numbered parts ──
+  const spots = document.querySelectorAll('.spot'), poolZoom = document.getElementById('pool-zoom');
+  spots.forEach(sp => sp.addEventListener('click', () => {
+    const open = poolZoom.dataset.on === sp.dataset.title;
+    spots.forEach(o => o.setAttribute('aria-pressed', o === sp));
+    document.getElementById('pool-title').textContent = sp.dataset.title;
+    document.getElementById('pool-text').textContent = sp.dataset.text;
+    poolZoom.dataset.on = open ? '' : sp.dataset.title;
+    poolZoom.style.transformOrigin = sp.style.left + ' ' + sp.style.top;
+    poolZoom.style.transform = open ? '' : 'scale(1.3)';
+  }));
+
+  // ── generator steps play once when they come into view ──
+  const gen = document.getElementById('generators');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { gen.classList.add('play'); o.disconnect(); } }, { threshold: 0.4 }).observe(gen.querySelector('.gen-steps'));
 
   // ── nav scroll ──
   const nav = document.getElementById('nav');
