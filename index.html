@@ -241,9 +241,6 @@
     .ev-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5rem 1.5rem 1.25rem; font-size: 0.875rem; font-weight: 600; background: linear-gradient(to top, rgba(9,19,28,0.9), transparent); }
     .ev h2 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1rem; text-wrap: balance; }
     .ev-lead { font-size: 1rem; line-height: 1.7; color: rgba(249,243,239,0.85); margin-bottom: 2rem; max-width: 520px; }
-    .ev .dimmer { display: block; margin: 0; }
-    .ev .dimmer label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.9375rem; }
-    .ev .dimmer output { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: #F9F3EF; white-space: nowrap; }
     .ev-cars { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
     .ev-cars legend { font-size: 0.9375rem; font-weight: 600; color: #D2C1B6; margin-bottom: 0.75rem; padding: 0; }
     .ev-cars div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -253,12 +250,17 @@
     .ev-cars label:active { background: rgba(210,193,182,0.16); }
     .ev-cars label:has(:checked) { background: #D2C1B6; border-color: #D2C1B6; color: #0D1E2C; }
     .ev-cars label:has(:focus-visible) { outline: 2px solid #F9F3EF; outline-offset: 2px; }
-    .ev-row { margin-top: 1.25rem; }
-    .ev-row div:first-child { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; margin-bottom: 8px; }
-    .ev-row strong { white-space: nowrap; font-weight: 700; }
-    .ev-bar { height: 12px; border-radius: 6px; background: rgba(69,104,130,0.28); overflow: hidden; }
-    .ev-bar span { display: block; height: 100%; border-radius: 6px; transform-origin: left; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
-    .ev-verdict { margin-top: 1.5rem; font-size: 1rem; font-weight: 600; line-height: 1.6; min-height: 3.2em; }
+    .ev-cars[hidden] { display: none; }
+    .ev-result { border-top: 1px solid rgba(210,193,182,0.2); padding-top: 1.5rem; }
+    .ev-result > p:first-child { font-size: 0.9375rem; font-weight: 600; color: #D2C1B6; }
+    .ev-amps { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin: 0.25rem 0 1rem; }
+    .ev-amps strong { font-size: clamp(2.75rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+    .ev-amps span { font-size: 1.0625rem; font-weight: 600; }
+    .ev-meter { height: 16px; border-radius: 8px; background: rgba(69,104,130,0.28); overflow: hidden; }
+    .ev-meter span { display: block; height: 100%; background: #4BE38A; transform-origin: left; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+    .ev-ticks { height: 1.5rem; margin-top: 6px; font-size: 0.8125rem; color: rgba(249,243,239,0.82); }
+    .ev-ticks span { position: absolute; transform: translateX(-100%); white-space: nowrap; }
+    .ev-why { margin: 0.75rem 0 1rem; font-size: 1rem; line-height: 1.65; color: rgba(249,243,239,0.9); }
     .ev-note { font-size: 0.8125rem; line-height: 1.6; color: rgba(249,243,239,0.78); margin: 0.5rem 0 1.75rem; }
     .ev-note a { color: #D2C1B6; }
     .ev-note a:hover { color: #F9F3EF; }
@@ -270,9 +272,8 @@
       .ev-photo { max-width: 460px; }
       .ev-cars div { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
       .ev-cars label { justify-content: center; padding: 0 0.375rem; font-size: 0.8125rem; text-align: center; }
-      .ev .dimmer { display: block; order: 0; margin: 0; }
     }
-    @media (prefers-reduced-motion: reduce) { .ev-glow { animation: none; } .ev-bar span { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .ev-glow { animation: none; } .ev-meter span { transition: none; } }
 
     /* ── pool wiring ── */
     .pool { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 3.5rem; align-items: center; margin-bottom: 88px; }
@@ -527,24 +528,30 @@
       <figcaption>One of our EV charger jobs</figcaption>
     </figure>
     <div class="fade-up">
-      <h2>Charge your car at home while you sleep.</h2>
-      <p class="ev-lead">We install Level 1 and Level 2 home charging stations. Pick your car and see how long your daily drive takes to recharge.</p>
+      <h2>What size charger does your EV take?</h2>
+      <p class="ev-lead">We install Level 1 and Level 2 home charging stations. Pick your car to see the charger we would start with.</p>
       <fieldset class="ev-cars"><legend>Your car</legend><div>
-          <label><input type="radio" name="ev-car" value="27" data-model="2026 Tesla Model Y Long Range AWD" checked />Tesla Model Y</label>
-          <label><input type="radio" name="ev-car" value="24" data-model="2026 Tesla Model 3 Standard RWD" />Tesla Model 3</label>
-          <label><input type="radio" name="ev-car" value="29" data-model="2025 Audi Q4 45 e-tron" />Audi Q4 e-tron</label>
-          <label><input type="radio" name="ev-car" value="48" data-model="2025 Ford F-150 Lightning, 320-mile version" />Ford F-150 Lightning</label>
-          <label><input type="radio" name="ev-car" value="31" data-model="2026 Chevrolet Equinox EV FWD" />Chevy Equinox EV</label>
-          <label><input type="radio" name="ev-car" value="30" data-model="2026 Hyundai Ioniq 5 RWD" />Hyundai Ioniq 5</label>
+          <label><input type="radio" name="ev-car" value="0" checked />Tesla Model Y</label>
+          <label><input type="radio" name="ev-car" value="1" />Tesla Model 3</label>
+          <label><input type="radio" name="ev-car" value="2" />Hyundai Ioniq 5</label>
+          <label><input type="radio" name="ev-car" value="3" />Toyota bZ</label>
+          <label><input type="radio" name="ev-car" value="4" />Chevy Equinox EV</label>
+          <label><input type="radio" name="ev-car" value="5" />Rivian R1S</label>
+          <label><input type="radio" name="ev-car" value="6" />Ford Mustang Mach&#8209;E</label>
+          <label><input type="radio" name="ev-car" value="7" />Honda Prologue</label>
+          <label><input type="radio" name="ev-car" value="8" />Ford F-150 Lightning</label>
+          <label><input type="radio" name="ev-car" value="9" />Audi e-tron</label>
       </div></fieldset>
-      <div class="dimmer">
-        <label for="ev-miles"><span>Miles you drive in a day</span><output id="ev-miles-out" for="ev-miles">60 miles</output></label>
-        <input id="ev-miles" type="range" min="10" max="150" step="5" value="60" />
+      <fieldset class="ev-cars" id="ev-versions"><legend>Your version</legend><div></div></fieldset>
+      <div class="ev-result" aria-live="polite">
+        <p>Recommended home charger</p>
+        <div class="ev-amps"><strong id="ev-a">48 amps</strong><span id="ev-b">on a 60-amp breaker</span></div>
+        <div class="ev-meter" aria-hidden="true"><span id="ev-m" style="transform:scaleX(.6);"></span></div>
+        <div class="ev-ticks" aria-hidden="true"><span style="left:40%;">32</span><span style="left:60%;">48</span><span style="left:100%;">80 amps</span></div>
+        <p class="ev-why" id="ev-why"></p>
       </div>
-      <div class="ev-row"><div><span>Level 1, standard outlet</span><strong id="ev-l1">11 hr 15 min</strong></div><div class="ev-bar"><span id="ev-b1" style="background:#6E8FA8;transform:scaleX(.225);"></span></div></div>
-      <div class="ev-row"><div><span>Level 2, home charger</span><strong id="ev-l2">2 hr 15 min</strong></div><div class="ev-bar"><span id="ev-b2" style="background:#4BE38A;transform:scaleX(.045);"></span></div></div>
-      <p class="ev-verdict" id="ev-verdict" aria-live="polite">That is more than one night on a standard outlet. Level 2 is worth a look.</p>
-      <p class="ev-note"><span id="ev-basis">2026 Tesla Model Y Long Range AWD: 27 kWh per 100 miles.</span> Estimates use official <a href="https://www.energystar.gov/productfinder/product/electric-vehicles-and-hybrids/" target="_blank" rel="noopener">EPA ratings</a>, a regular 120-volt outlet at 12 amps (1.44 kW) and a 240-volt charger at 30 amps (7.2 kW). Times vary with weather, driving, trim and equipment. We are not affiliated with these carmakers.</p>
+      <p class="ev-note">This is a general recommendation, not a quote or electrical advice. The right charger depends on your car, your panel and local code. We confirm the size during your estimate. EastBay Lighting isn't responsible for choices made from this tool alone.</p>
+      <p class="ev-note">Based on published charging limits as of December 2026. We are not affiliated with these carmakers.</p>
       <a href="#contact" class="btn-sand" id="ev-cta" data-service="EV Charger Installation" style="text-decoration:none;">Get an EV Charger Estimate</a>
     </div>
   </div>
@@ -1056,27 +1063,37 @@
   window.addEventListener('load', () => setTimeout(loadDayPhoto, 800)); // ready before the first slide
   dimmer.addEventListener('input', () => { loadDayPhoto(); dayPhoto.style.opacity = 1 - dimmer.value / 100; });
 
-  // ── ev charging time: miles x EPA kWh per 100 miles / charger power (1.44 kW and 7.2 kW) ──
-  const evMiles = document.getElementById('ev-miles');
-  const evTime = h => {
-    const m = Math.round(h * 60), hr = Math.floor(m / 60), min = m % 60;
-    if (!hr) return min + ' min';
-    return min ? hr + ' hr ' + min + ' min' : hr + (hr === 1 ? ' hour' : ' hours');
-  };
-  function updateEv() {
-    const car = document.querySelector('[name=ev-car]:checked'), miles = +evMiles.value, kwh = miles * car.value / 100, l1 = kwh / 1.44, l2 = kwh / 7.2, set = (id, t) => { document.getElementById(id).textContent = t; };
-    set('ev-miles-out', miles + ' miles');
-    set('ev-basis', car.dataset.model + ': ' + car.value + ' kWh per 100 miles.');
-    set('ev-l1', evTime(l1)); set('ev-l2', evTime(l2));
-    document.getElementById('ev-b1').style.transform = 'scaleX(' + l1 / 50 + ')';
-    document.getElementById('ev-b2').style.transform = 'scaleX(' + l2 / 50 + ')';
-    set('ev-verdict', l1 <= 10.001
-      ? 'A standard outlet can keep up overnight. Level 2 gets you there sooner.'
-      : 'That is more than a 10-hour night on a standard outlet. Level 2 is worth a look.');
+  // ── ev charger guide: a = recommended charger amps, k = most power the car takes at home (kW) ──
+  // Breaker = charger amps x 1.25, because charging is a continuous load.
+  const evCars = [{"name": "Tesla Model Y", "v": [{"n": "Premium, Long Range or Performance", "a": 48, "k": "11.5"}, {"n": "Standard", "a": 32, "k": "7.7"}]}, {"name": "Tesla Model 3", "v": [{"n": "Premium, Long Range or Performance", "a": 48, "k": "11.5"}, {"n": "Standard", "a": 32, "k": "7.7"}]}, {"name": "Hyundai Ioniq 5", "v": [{"n": "", "a": 48, "k": "10.9"}]}, {"name": "Toyota bZ", "v": [{"n": "2026 or newer bZ", "a": 48, "k": "11"}, {"n": "2025 or older bZ4X", "a": 32, "k": "7"}]}, {"name": "Chevy Equinox EV", "v": [{"n": "Standard charging", "a": 48, "k": "11.5"}, {"n": "With the 19.2 kW option", "a": 80, "k": "19.2"}]}, {"name": "Rivian R1S", "v": [{"n": "", "a": 48, "k": "11.5"}]}, {"name": "Ford Mustang Mach-E", "v": [{"n": "", "a": 48, "k": "11"}]}, {"name": "Honda Prologue", "v": [{"n": "", "a": 48, "k": "11.5"}]}, {"name": "Ford F-150 Lightning", "v": [{"n": "Single onboard charger", "a": 48, "k": "11.5"}, {"n": "Dual onboard charger", "a": 80, "k": "19.2"}]}, {"name": "Audi e-tron", "v": [{"n": "Q4 e-tron", "a": 48, "k": "11"}, {"n": "Q6 e-tron", "a": 40, "k": "9.6"}, {"n": "Q6 with the 19.2 kW option", "a": 80, "k": "19.2"}]}];
+  const evVersions = document.getElementById('ev-versions');
+  let evPick = '';
+  function showEv() {
+    const car = evCars[document.querySelector('[name=ev-car]:checked').value];
+    const on = evVersions.querySelector(':checked'), v = car.v[on ? on.value : 0];
+    const set = (id, t) => { document.getElementById(id).textContent = t; };
+    set('ev-a', v.a + ' amps'); set('ev-b', 'on a ' + v.a * 1.25 + '-amp breaker');
+    document.getElementById('ev-m').style.transform = 'scaleX(' + v.a / 80 + ')';
+    set('ev-why', 'This car takes up to about ' + v.k + ' kW at home, so a bigger charger will not fill it faster. ' + (v.a === 80 ? 'An 80-amp charger asks a lot of your electrical panel, so 48 amps may be the better fit.' : 'A smaller one still works. It just takes longer.'));
+    evPick = 'EV charger for ' + (car.name[0] === 'A' ? 'an ' : 'a ') + car.name + (v.n ? ' (' + v.n + ')' : '') + '. The website guide suggested ' + v.a + ' amps.';
   }
-  evMiles.addEventListener('input', updateEv);
-  document.querySelectorAll('[name=ev-car]').forEach(c => c.addEventListener('change', updateEv));
-  updateEv();
+  function pickCar() {
+    const car = evCars[document.querySelector('[name=ev-car]:checked').value], box = evVersions.querySelector('div');
+    evVersions.hidden = car.v.length < 2;
+    box.replaceChildren(...(car.v.length < 2 ? [] : car.v.map((v, i) => {
+      const l = document.createElement('label'), r = document.createElement('input');
+      r.type = 'radio'; r.name = 'ev-version'; r.value = i; r.checked = i === 0; r.addEventListener('change', showEv);
+      l.append(r, v.n); return l;
+    })));
+    showEv();
+  }
+  document.querySelectorAll('[name=ev-car]').forEach(c => c.addEventListener('change', pickCar));
+  pickCar();
+  // carry the chosen car into the estimate form, without touching anything the visitor typed
+  document.getElementById('ev-cta').addEventListener('click', () => {
+    const m = document.getElementById('message');
+    if (!m.value.trim() || m.value === m.dataset.auto) m.value = m.dataset.auto = evPick;
+  });
   // estimate buttons pick the matching service in the form
   document.querySelectorAll('[data-service]').forEach(el => el.addEventListener('click', () => { document.getElementById('service').value = el.dataset.service; }));
 
