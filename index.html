@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EastBay Lighting — Precision Power. Modern Light.</title>
   <meta name="description" content="Licensed electrical contractor serving Suffolk County, Long Island NY. Residential & commercial electrical, panel upgrades, EV chargers, and smart lighting." />
+  <link rel="preload" as="image" type="image/webp" href="Brand_assets/hero-pavilion-dim-phone.webp" media="(max-width: 860px)" />
+  <link rel="preload" as="image" type="image/webp" href="Brand_assets/hero-pavilion-dim.webp" media="(min-width: 861px)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inconsolata:wght@400;700&display=swap" rel="stylesheet" />
@@ -173,6 +175,68 @@
     .work-item h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.4rem; }
     .work-item p { font-size: 0.875rem; line-height: 1.65; color: rgba(249,243,239,0.78); }
     .work-item .eyebrow { display: block; margin-bottom: 4px; }
+    /* ── hero ── */
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #09131C; isolation: isolate; }
+    .hero-photo, .hero-photo picture, .hero-shade { position: absolute; inset: 0; z-index: 0; }
+    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+    #hero-day { opacity: 0; }
+    .hero-shade { pointer-events: none; background:
+      linear-gradient(to top, rgba(9,19,28,0.96) 0%, rgba(9,19,28,0.72) 26%, rgba(9,19,28,0) 58%),
+      linear-gradient(to right, rgba(9,19,28,0.82) 0%, rgba(9,19,28,0.5) 34%, rgba(9,19,28,0) 64%); }
+    .hero-inner { width: 100%; max-width: 1152px; margin: 0 auto; padding: 120px 2rem 56px; display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 3rem; align-items: end; }
+    .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 1.25rem; text-wrap: balance; }
+    .hero-lead { font-size: clamp(1rem, 1.5vw, 1.125rem); line-height: 1.7; color: rgba(249,243,239,0.9); max-width: 480px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+    .hero .btn-ghost { background: rgba(9,19,28,0.55); border-color: rgba(210,193,182,0.5); }
+    .hero .btn-ghost:hover { background: rgba(9,19,28,0.8); border-color: #D2C1B6; }
+    .hero-facts { margin-top: 1.75rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.6; color: rgba(249,243,239,0.85); }
+    .hero-job { border-left: 2px solid #D2C1B6; padding: 2px 0 2px 1.25rem; }
+    .hero-job h2 { font-size: 1rem; font-weight: 600; line-height: 1.4; margin: 4px 0 6px; }
+    .hero-job p { font-size: 0.8125rem; line-height: 1.6; color: rgba(249,243,239,0.88); }
+    .dimmer { margin-top: 1.25rem; }
+    .dimmer label { display: block; font-size: 0.8125rem; font-weight: 600; color: #D2C1B6; }
+    .dimmer input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; display: block; border-radius: 8px; }
+    .dimmer input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, #F9F3EF, #456882 60%, #1B3C53); }
+    .dimmer input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, #F9F3EF, #456882 60%, #1B3C53); }
+    .dimmer input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #D2C1B6; border: 3px solid #0D1E2C; box-shadow: 0 0 0 1px #D2C1B6, 0 4px 16px rgba(210,193,182,0.35); transition: transform 0.15s ease; }
+    .dimmer input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #D2C1B6; border: 3px solid #0D1E2C; box-shadow: 0 0 0 1px #D2C1B6; }
+    .dimmer input:hover::-webkit-slider-thumb { transform: scale(1.1); }
+    .dimmer input:active::-webkit-slider-thumb { transform: scale(0.95); }
+    .dimmer input:focus-visible { outline: 2px solid #D2C1B6; outline-offset: 2px; }
+    @media (max-width: 860px) {
+      .hero { justify-content: flex-start; min-height: 0; }
+      .hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: calc(72px + 34svh) 1.5rem 40px; }
+      .hero-photo { bottom: auto; height: calc(72px + 34svh + 70px); }
+      .hero-photo img { object-position: 50% 12%; }
+      .hero-shade { background: linear-gradient(to bottom, rgba(9,19,28,0) 0, rgba(9,19,28,0) calc(34svh - 20px), rgba(9,19,28,0.88) calc(72px + 34svh), #09131C calc(72px + 34svh + 70px)); }
+      .hero-side { display: contents; }
+      .dimmer { order: -1; margin: 0 0 1rem; display: flex; align-items: center; gap: 1rem; }
+      .dimmer label { flex: none; }
+      .hero h1 { font-size: clamp(2.125rem, 9.4vw, 3.5rem); margin-bottom: 0.875rem; }
+      .hero-lead { max-width: 560px; line-height: 1.6; margin-bottom: 1.25rem; }
+      .hero-actions a { flex: 1; justify-content: center; padding: 15px 10px; white-space: nowrap; }
+      .hero-facts { margin-top: 1.25rem; }
+      .hero-job { margin-top: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── featured jobs ── */
+    .job { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 3.5rem; align-items: center; margin-bottom: 72px; }
+    .job:nth-of-type(even) .job-photo { order: 2; }
+    .job:nth-of-type(even) { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+    .job-photo { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(9,19,28,0.5), 0 24px 60px -20px rgba(69,104,130,0.35); }
+    .job-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .job h3 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin: 8px 0 1.5rem; text-wrap: balance; }
+    .job dt { font-size: 0.8125rem; font-weight: 700; color: #D2C1B6; margin-bottom: 4px; }
+    .job dd { font-size: 1rem; line-height: 1.7; color: rgba(249,243,239,0.85); margin: 0 0 1.25rem; }
+    .job dd:last-child { margin-bottom: 0; }
+    @media (max-width: 860px) {
+      .job, .job:nth-of-type(even) { grid-template-columns: minmax(0,1fr); gap: 1.5rem; margin-bottom: 56px; }
+      .job:nth-of-type(even) .job-photo { order: 0; }
+    }
   </style>
 </head>
 <body>
@@ -190,6 +254,7 @@
 
     <!-- Desktop links -->
     <nav style="display:none;gap:2rem;align-items:center;" id="desktop-nav" class="md-flex">
+      <a href="#work"  style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#D2C1B6'" onmouseout="this.style.color='rgba(249,243,239,0.78)'">Our Work</a>
       <a href="#services"  style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#D2C1B6'" onmouseout="this.style.color='rgba(249,243,239,0.78)'">Services</a>
       <a href="#about"     style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#D2C1B6'" onmouseout="this.style.color='rgba(249,243,239,0.78)'">About</a>
       <a href="#why-us"    style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#D2C1B6'" onmouseout="this.style.color='rgba(249,243,239,0.78)'">Why Us</a>
@@ -212,6 +277,7 @@
   <!-- Mobile menu -->
   <div id="mobile-menu" class="hidden-menu"
     style="background:rgba(9,19,28,0.98);border-top:1px solid rgba(210,193,182,0.08);padding:1.5rem 2rem;flex-direction:column;gap:1.25rem;">
+    <a href="#work" onclick="closeMobileMenu()" style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;">Our Work</a>
     <a href="#services" onclick="closeMobileMenu()" style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;">Services</a>
     <a href="#about"    onclick="closeMobileMenu()" style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;">About</a>
     <a href="#why-us"   onclick="closeMobileMenu()" style="font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(249,243,239,0.78);text-decoration:none;">Why Us</a>
@@ -224,58 +290,99 @@
 <!-- ══════════════════════════════
      HERO
 ══════════════════════════════ -->
-<section style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 2rem 80px;position:relative;overflow:hidden;">
-
-  <!-- ambient glows -->
-  <div style="position:absolute;top:5%;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse at center, rgba(27,60,83,0.55) 0%, transparent 65%);pointer-events:none;" aria-hidden="true"></div>
-  <div style="position:absolute;bottom:0;left:18%;width:420px;height:360px;background:radial-gradient(ellipse at center, rgba(69,104,130,0.18) 0%, transparent 70%);pointer-events:none;" aria-hidden="true"></div>
-  <div style="position:absolute;bottom:0;right:12%;width:380px;height:320px;background:radial-gradient(ellipse at center, rgba(69,104,130,0.12) 0%, transparent 70%);pointer-events:none;" aria-hidden="true"></div>
-
-  <!-- Logo as hero visual -->
-  <div class="fade-up" style="margin-bottom:3rem;position:relative;display:inline-block;">
-    <!-- warm sand halo — sits behind the wave circle (left portion of logo) -->
-    <div style="position:absolute;top:50%;left:22%;transform:translate(-50%,-50%);width:260px;height:240px;background:radial-gradient(ellipse at center, rgba(210,193,182,0.22) 0%, transparent 65%);pointer-events:none;" aria-hidden="true"></div>
-    <!-- ocean blue halo — behind the text wordmark (right portion) -->
-    <div style="position:absolute;top:50%;left:62%;transform:translate(-50%,-50%);width:320px;height:260px;background:radial-gradient(ellipse at center, rgba(69,104,130,0.28) 0%, transparent 62%);pointer-events:none;" aria-hidden="true"></div>
-    <!-- deep navy bloom — unifies the whole logo area -->
-    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:580px;height:320px;background:radial-gradient(ellipse at center, rgba(27,60,83,0.4) 0%, transparent 68%);pointer-events:none;" aria-hidden="true"></div>
-
-
-    <img src="Brand_assets/logo-light.png" alt="EastBay Lighting"
-      style="width:min(480px,76vw);height:auto;position:relative;" />
+<section class="hero">
+  <div class="hero-photo">
+    <picture>
+      <source media="(max-width: 860px)" srcset="Brand_assets/hero-pavilion-dim-phone.webp" />
+      <img src="Brand_assets/hero-pavilion-dim.webp" fetchpriority="high" alt="Wood pavilion lit by two ceiling fan lights and post lights, one of our residential jobs" />
+    </picture>
+    <img id="hero-day" alt="" aria-hidden="true" />
   </div>
+  <div class="hero-shade"></div>
 
-  <!-- Headline -->
-  <h1 class="fade-up" style="font-size:clamp(2.25rem,6vw,4.5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;max-width:800px;margin-bottom:1.25rem;transition-delay:0.08s;">
-    We're wiring Long Island<br/>
-    <span style="color:#D2C1B6;">the right way.</span>
-  </h1>
-
-  <p class="fade-up" style="font-size:clamp(1rem,2vw,1.125rem);line-height:1.75;color:rgba(249,243,239,0.78);max-width:520px;margin-bottom:2.5rem;transition-delay:0.15s;">
-    EastBay Lighting is Suffolk County's licensed electrical contractor for residential and commercial projects — precise, code-compliant, and built to last.
-  </p>
-
-  <div class="fade-up" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;transition-delay:0.22s;">
-    <a href="#contact" class="btn-sand">Get a Free Estimate</a>
-    <a href="tel:+16313987671" class="btn-ghost">Call (631) 398-7671</a>
-  </div>
-
-  <!-- Trust badges -->
-  <div class="fade-up" style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;margin-top:3.5rem;transition-delay:0.3s;">
-    <div style="display:flex;align-items:center;gap:0.5rem;">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#D2C1B6" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#D2C1B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="font-size:0.6875rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(249,243,239,0.78);">Licensed &amp; Insured</span>
+  <div class="hero-inner">
+    <div>
+      <h1>We're wiring Long Island <span style="color:#D2C1B6;">the right way.</span></h1>
+      <p class="hero-lead">EastBay Lighting is Suffolk County's licensed electrical contractor for homes and businesses.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-sand" style="text-decoration:none;">Get a Free Estimate</a>
+        <a href="#work" class="btn-ghost" style="text-decoration:none;">See Our Work</a>
+      </div>
+      <p class="hero-facts">Licensed &amp; insured. Based in Suffolk County, NY. Established 2024.</p>
     </div>
-    <div style="display:flex;align-items:center;gap:0.5rem;">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#D2C1B6" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#D2C1B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="font-size:0.6875rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(249,243,239,0.78);">Suffolk County, NY</span>
-    </div>
-    <div style="display:flex;align-items:center;gap:0.5rem;">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#D2C1B6" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="#D2C1B6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="font-size:0.6875rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(249,243,239,0.78);">Est. 2024</span>
+
+    <div class="hero-side">
+      <div class="hero-job">
+      <h2>One of our jobs: pavilion fans and lighting</h2>
+      <p>It was too dark to use comfortably at night. We installed lighting that makes it a welcoming space after sunset.</p>
+      </div>
+      <div class="dimmer">
+        <label for="dimmer">Slide to dim the daylight</label>
+        <input id="dimmer" type="range" min="0" max="100" value="100" />
+      </div>
     </div>
   </div>
+</section>
 
+
+<!-- ══════════════════════════════
+     RECENT WORK
+══════════════════════════════ -->
+<section id="work" style="padding:112px 2rem 40px;">
+  <div style="max-width:1152px;margin:0 auto;">
+    <div style="margin-bottom:64px;text-align:left;max-width:640px;" class="fade-up">
+      <p class="eyebrow" style="margin-bottom:14px;">Recent Work</p>
+      <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:700;letter-spacing:-0.03em;line-height:1.2;">See the work for yourself.</h2>
+      <p style="font-size:1rem;color:rgba(249,243,239,0.82);line-height:1.7;margin-top:16px;">Every job here is our own. We tell you what was needed and what we did, so you can judge the work yourself.</p>
+    </div>
+    <article class="job fade-up">
+      <div class="job-photo"><img loading="lazy" decoding="async" src="Brand_assets/office-reception.jpg" alt="Dental office reception with pendant lights and square LED ceiling lights" style="object-position:center;" /></div>
+      <div>
+        <p class="eyebrow">Commercial</p>
+        <h3>Dental office lighting</h3>
+        <dl>
+          <dt>What was needed</dt><dd>An office remodel, with modern lighting selected by the owner.</dd>
+          <dt>What we did</dt><dd>We provided the wiring and power for the new lighting.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="job fade-up">
+      <div class="job-photo"><img loading="lazy" decoding="async" src="Brand_assets/built-in-shelves.jpg" alt="Built-in shelves with a light in each opening" style="object-position:center;" /></div>
+      <div>
+        <p class="eyebrow">Residential</p>
+        <h3>Built-in shelf lighting</h3>
+        <dl>
+          <dt>What was needed</dt><dd>The customer wanted to light their built-in shelves.</dd>
+          <dt>What we did</dt><dd>We added a dedicated light to each opening for a clean, even glow.</dd>
+        </dl>
+      </div>
+    </article>
+    <article class="job fade-up">
+      <div class="job-photo"><img loading="lazy" decoding="async" src="Brand_assets/warehouse-lighting.jpg" alt="Bright linear lighting in a warehouse" style="object-position:center 30%;" /></div>
+      <div>
+        <p class="eyebrow">Industrial</p>
+        <h3>Warehouse lighting</h3>
+        <dl>
+          <dt>The space</dt><dd>A high-ceiling warehouse with tall storage racks.</dd>
+          <dt>What you see</dt><dd>Bright linear fixtures mounted high above the racks to light the warehouse floor.</dd>
+        </dl>
+      </div>
+    </article>
+    <div class="work-grid">
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/patio-pavilion.jpg" alt="Patio pavilion with ceiling fans and post lights" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Pavilion fans and lighting</h3><p>The pavilion was too dark to use comfortably at night. We installed lighting that makes it a welcoming space after sunset.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/standby-generator.jpg" alt="Standby generator beside a garden" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Standby generator</h3><p>A Generac standby generator, set on its own pad to provide backup power for the property.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/pool-controls.jpg" alt="Pool equipment controls and outdoor outlets" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Pool equipment power</h3><p>Pool controls, a transformer and covered outdoor outlets, neatly mounted together beside the equipment.</p></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 
@@ -394,45 +501,6 @@
         <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">Smart switches, dimmers, and whole-home automation systems for seamless control and energy savings.</p>
       </div>
 
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════
-     RECENT WORK
-══════════════════════════════ -->
-<section id="work" style="padding:40px 2rem 100px;">
-  <div style="max-width:1152px;margin:0 auto;">
-    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
-      <p class="eyebrow" style="margin-bottom:14px;">Recent Work</p>
-      <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:700;letter-spacing:-0.03em;line-height:1.2;">See the work for yourself.</h2>
-    </div>
-    <div class="work-grid">
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/patio-pavilion.jpg" alt="Patio pavilion with ceiling fans and post lights" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Pavilion fans and lighting</h3><p>The pavilion was too dark to use comfortably at night. We installed lighting that makes it a welcoming space after sunset.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/office-reception.jpg" alt="Dental office reception with pendant lights and square LED ceiling lights" />
-        <figcaption><span class="eyebrow">Commercial</span><h3>Dental office lighting</h3><p>As part of an office remodel, we provided the wiring and power for the modern lighting selected by the owner.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/built-in-shelves.jpg" alt="Built-in shelves with a light in each opening" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Built-in shelf lighting</h3><p>The customer wanted to light their built-in shelves. We added a dedicated light to each opening for a clean, even glow.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/standby-generator.jpg" alt="Standby generator beside a garden" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Standby generator</h3><p>A Generac standby generator, set on its own pad to provide backup power for the property.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/pool-controls.jpg" alt="Pool equipment controls and outdoor outlets" />
-        <figcaption><span class="eyebrow">Residential</span><h3>Pool equipment power</h3><p>Pool controls, a transformer and covered outdoor outlets, neatly mounted together beside the equipment.</p></figcaption>
-      </figure>
-      <figure class="work-item fade-up">
-        <img loading="lazy" decoding="async" src="Brand_assets/warehouse-lighting.jpg" alt="Bright linear lighting in a warehouse" />
-        <figcaption><span class="eyebrow">Industrial</span><h3>Warehouse lighting</h3><p>Bright linear fixtures mounted high above the storage racks to light the warehouse floor.</p></figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -777,6 +845,16 @@
   }
   applyNavLayout();
   mq.addEventListener('change', applyNavLayout);
+
+  // ── hero dimmer: fades between the daylight photo and the dimmed one ──
+  const dimmer = document.getElementById('dimmer');
+  const dayPhoto = document.getElementById('hero-day');
+  function loadDayPhoto() {
+    if (dayPhoto.src) return;
+    dayPhoto.src = 'Brand_assets/hero-pavilion-day' + (matchMedia('(max-width: 860px)').matches ? '-phone' : '') + '.webp';
+  }
+  ['pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(e => dimmer.addEventListener(e, loadDayPhoto, { passive: true }));
+  dimmer.addEventListener('input', () => { loadDayPhoto(); dayPhoto.style.opacity = 1 - dimmer.value / 100; });
 
   // ── nav scroll ──
   const nav = document.getElementById('nav');
