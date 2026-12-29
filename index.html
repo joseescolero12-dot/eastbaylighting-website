@@ -165,6 +165,14 @@
       #call-bar a { flex: 1; justify-content: center; padding: 15px 8px; font-size: 0.75rem; text-decoration: none; white-space: nowrap; }
       body { padding-bottom: 76px; }
     }
+    /* ── recent work ── */
+    .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; }
+    .work-item { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(210,193,182,0.14); background: rgba(27,60,83,0.22); }
+    .work-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .work-item figcaption { padding: 1.25rem 1.5rem 1.5rem; }
+    .work-item h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .work-item p { font-size: 0.875rem; line-height: 1.65; color: rgba(249,243,239,0.78); }
+    .work-item .eyebrow { display: block; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -303,20 +311,34 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
 
       <!-- Card -->
-      <div class="card fade-up" style="padding:2rem;">
+      <div class="card fade-up" style="padding:0;overflow:hidden;">
+        <div style="position:relative;height:190px;overflow:hidden;flex-shrink:0;">
+          <img loading="lazy" decoding="async" src="Brand_assets/labeled-panel.jpg" alt="Electrical panel with labeled circuits"
+            style="width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;filter:saturate(0.85) brightness(0.85);" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom, transparent 25%, rgba(11,22,33,0.65) 65%, rgba(11,22,33,1) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="padding:1.5rem 1.75rem 1.75rem;">
         <div style="width:40px;height:40px;border-radius:10px;background:rgba(210,193,182,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3l9 9M5 10v9a1 1 0 001 1h4v-4h4v4h4a1 1 0 001-1v-9" stroke="#D2C1B6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <h3 style="font-size:1.0625rem;font-weight:600;margin-bottom:0.5rem;">Residential Wiring</h3>
         <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">New construction, renovations, and rewires for Long Island homes. Safe and code-compliant every time.</p>
       </div>
+      </div>
 
-      <div class="card fade-up" style="padding:2rem;transition-delay:0.05s;">
+      <div class="card fade-up" style="padding:0;overflow:hidden;transition-delay:0.05s;">
+        <div style="position:relative;height:190px;overflow:hidden;flex-shrink:0;">
+          <img loading="lazy" decoding="async" src="Brand_assets/office-hallway.jpg" alt="LED ceiling lights in an office hallway"
+            style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;filter:saturate(0.85) brightness(0.95);" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom, transparent 25%, rgba(11,22,33,0.65) 65%, rgba(11,22,33,1) 100%);pointer-events:none;"></div>
+        </div>
+        <div style="padding:1.5rem 1.75rem 1.75rem;">
         <div style="width:40px;height:40px;border-radius:10px;background:rgba(210,193,182,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#D2C1B6" stroke-width="1.75"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="#D2C1B6" stroke-width="1.5" stroke-linecap="round"/></svg>
         </div>
         <h3 style="font-size:1.0625rem;font-weight:600;margin-bottom:0.5rem;">Commercial Electrical</h3>
         <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">Offices, retail, restaurants, and more. We keep your business running safely and efficiently.</p>
+      </div>
       </div>
 
       <div class="card fade-up" style="padding:0;overflow:hidden;transition-delay:0.1s;">
@@ -372,6 +394,45 @@
         <p style="font-size:0.875rem;color:rgba(249,243,239,0.78);line-height:1.65;">Smart switches, dimmers, and whole-home automation systems for seamless control and energy savings.</p>
       </div>
 
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     RECENT WORK
+══════════════════════════════ -->
+<section id="work" style="padding:40px 2rem 100px;">
+  <div style="max-width:1152px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:48px;" class="fade-up">
+      <p class="eyebrow" style="margin-bottom:14px;">Recent Work</p>
+      <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:700;letter-spacing:-0.03em;line-height:1.2;">See the work for yourself.</h2>
+    </div>
+    <div class="work-grid">
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/patio-pavilion.jpg" alt="Patio pavilion with ceiling fans and post lights" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Pavilion fans and lighting</h3><p>The pavilion was too dark to use comfortably at night. We installed lighting that makes it a welcoming space after sunset.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/office-reception.jpg" alt="Dental office reception with pendant lights and square LED ceiling lights" />
+        <figcaption><span class="eyebrow">Commercial</span><h3>Dental office lighting</h3><p>As part of an office remodel, we provided the wiring and power for the modern lighting selected by the owner.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/built-in-shelves.jpg" alt="Built-in shelves with a light in each opening" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Built-in shelf lighting</h3><p>The customer wanted to light their built-in shelves. We added a dedicated light to each opening for a clean, even glow.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/standby-generator.jpg" alt="Standby generator beside a garden" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Standby generator</h3><p>A Generac standby generator, set on its own pad to provide backup power for the property.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/pool-controls.jpg" alt="Pool equipment controls and outdoor outlets" />
+        <figcaption><span class="eyebrow">Residential</span><h3>Pool equipment power</h3><p>Pool controls, a transformer and covered outdoor outlets, neatly mounted together beside the equipment.</p></figcaption>
+      </figure>
+      <figure class="work-item fade-up">
+        <img loading="lazy" decoding="async" src="Brand_assets/warehouse-lighting.jpg" alt="Bright linear lighting in a warehouse" />
+        <figcaption><span class="eyebrow">Industrial</span><h3>Warehouse lighting</h3><p>Bright linear fixtures mounted high above the storage racks to light the warehouse floor.</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
