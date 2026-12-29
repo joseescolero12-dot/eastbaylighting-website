@@ -854,6 +854,7 @@
     dayPhoto.src = 'Brand_assets/hero-pavilion-day' + (matchMedia('(max-width: 860px)').matches ? '-phone' : '') + '.webp';
   }
   ['pointerenter', 'pointerdown', 'touchstart', 'focus'].forEach(e => dimmer.addEventListener(e, loadDayPhoto, { passive: true }));
+  window.addEventListener('load', () => setTimeout(loadDayPhoto, 800)); // ready before the first slide
   dimmer.addEventListener('input', () => { loadDayPhoto(); dayPhoto.style.opacity = 1 - dimmer.value / 100; });
 
   // ── nav scroll ──
