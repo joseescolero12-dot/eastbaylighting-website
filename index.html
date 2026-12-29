@@ -545,7 +545,7 @@
       <fieldset class="ev-cars" id="ev-versions"><legend>Your version</legend><div></div></fieldset>
       <div class="ev-result" aria-live="polite">
         <p>Recommended home charger</p>
-        <div class="ev-amps"><strong id="ev-a">48 amps</strong><span id="ev-b">on a 60-amp breaker</span></div>
+        <div class="ev-amps"><strong id="ev-a">32 or 48 amps</strong><span id="ev-b">on a 40 or 60-amp breaker, depending on your version</span></div>
         <div class="ev-meter" aria-hidden="true"><span id="ev-m" style="transform:scaleX(.6);"></span></div>
         <div class="ev-ticks" aria-hidden="true"><span style="left:40%;">32</span><span style="left:60%;">48</span><span style="left:100%;">80 amps</span></div>
         <p class="ev-why" id="ev-why"></p>
@@ -1065,17 +1065,18 @@
 
   // ── ev charger guide: a = recommended charger amps, k = most power the car takes at home (kW) ──
   // Breaker = charger amps x 1.25, because charging is a continuous load.
-  const evCars = [{"name": "Tesla Model Y", "v": [{"n": "Premium, Long Range or Performance", "a": 48, "k": "11.5"}, {"n": "Standard", "a": 32, "k": "7.7"}]}, {"name": "Tesla Model 3", "v": [{"n": "Premium, Long Range or Performance", "a": 48, "k": "11.5"}, {"n": "Standard", "a": 32, "k": "7.7"}]}, {"name": "Hyundai Ioniq 5", "v": [{"n": "", "a": 48, "k": "10.9"}]}, {"name": "Toyota bZ", "v": [{"n": "2026 or newer bZ", "a": 48, "k": "11"}, {"n": "2025 or older bZ4X", "a": 32, "k": "7"}]}, {"name": "Chevy Equinox EV", "v": [{"n": "Standard charging", "a": 48, "k": "11.5"}, {"n": "With the 19.2 kW option", "a": 80, "k": "19.2"}]}, {"name": "Rivian R1S", "v": [{"n": "", "a": 48, "k": "11.5"}]}, {"name": "Ford Mustang Mach-E", "v": [{"n": "", "a": 48, "k": "11"}]}, {"name": "Honda Prologue", "v": [{"n": "", "a": 48, "k": "11.5"}]}, {"name": "Ford F-150 Lightning", "v": [{"n": "Single onboard charger", "a": 48, "k": "11.5"}, {"n": "Dual onboard charger", "a": 80, "k": "19.2"}]}, {"name": "Audi e-tron", "v": [{"n": "Q4 e-tron", "a": 48, "k": "11"}, {"n": "Q6 e-tron", "a": 40, "k": "9.6"}, {"n": "Q6 with the 19.2 kW option", "a": 80, "k": "19.2"}]}];
+  const evCars = [{"name": "Tesla Model Y", "v": [{"n": "Premium, Long Range or Performance", "a": 48, "k": "11.5", "either": true}, {"n": "Standard or base All-Wheel Drive", "a": 32, "k": "7.7"}]}, {"name": "Tesla Model 3", "v": [{"n": "Premium, Long Range or Performance", "a": 48, "k": "11.5", "either": true}, {"n": "Standard", "a": 32, "k": "7.7"}]}, {"name": "Hyundai Ioniq 5", "v": [{"n": "", "a": 48, "k": "10.9"}]}, {"name": "Toyota bZ", "v": [{"n": "2026 or newer bZ", "a": 48, "k": "11"}, {"n": "2025 or older bZ4X", "a": 32, "k": "7"}]}, {"name": "Chevy Equinox EV", "v": [{"n": "Standard charging", "a": 48, "k": "11.5"}, {"n": "With the 19.2 kW option", "a": 80, "k": "19.2"}]}, {"name": "Rivian R1S", "v": [{"n": "", "a": 48, "k": "11.5"}]}, {"name": "Ford Mustang Mach-E", "v": [{"n": "", "a": 48, "k": "11"}]}, {"name": "Honda Prologue", "v": [{"n": "", "a": 48, "k": "11.5"}]}, {"name": "Ford F-150 Lightning", "v": [{"n": "Single onboard charger", "a": 48, "k": "11.5"}, {"n": "Dual onboard charger", "a": 80, "k": "19.2"}]}, {"name": "Audi e-tron", "v": [{"n": "Q4 e-tron", "a": 48, "k": "11"}, {"n": "Q6 e-tron", "a": 40, "k": "9.6"}, {"n": "Q6 with the 19.2 kW option", "a": 80, "k": "19.2"}]}];
   const evVersions = document.getElementById('ev-versions');
   let evPick = '';
   function showEv() {
     const car = evCars[document.querySelector('[name=ev-car]:checked').value];
     const on = evVersions.querySelector(':checked'), v = car.v[on ? on.value : 0];
     const set = (id, t) => { document.getElementById(id).textContent = t; };
-    set('ev-a', v.a + ' amps'); set('ev-b', 'on a ' + v.a * 1.25 + '-amp breaker');
+    const amps = v.either ? '32 or 48 amps' : v.a + ' amps';
+    set('ev-a', amps); set('ev-b', v.either ? 'on a 40 or 60-amp breaker, depending on your version' : 'on a ' + v.a * 1.25 + '-amp breaker');
     document.getElementById('ev-m').style.transform = 'scaleX(' + v.a / 80 + ')';
-    set('ev-why', 'This car takes up to about ' + v.k + ' kW at home, so a bigger charger will not fill it faster. ' + (v.a === 80 ? 'An 80-amp charger asks a lot of your electrical panel, so 48 amps may be the better fit.' : 'A smaller one still works. It just takes longer.'));
-    evPick = 'EV charger for ' + (car.name[0] === 'A' ? 'an ' : 'a ') + car.name + (v.n ? ' (' + v.n + ')' : '') + '. The website guide suggested ' + v.a + ' amps.';
+    set('ev-why', v.either ? 'Tesla lists some versions at 32 amps, while others can use up to 48. We check yours before choosing the charger.' : 'This car takes up to about ' + v.k + ' kW at home, so a bigger charger will not fill it faster. ' + (v.a === 80 ? 'An 80-amp charger asks a lot of your electrical panel, so 48 amps may be the better fit.' : 'A smaller one still works. It just takes longer.'));
+    evPick = 'EV charger for ' + (car.name[0] === 'A' ? 'an ' : 'a ') + car.name + (v.n ? ' (' + v.n + ')' : '') + '. The website guide suggested ' + amps + '.';
   }
   function pickCar() {
     const car = evCars[document.querySelector('[name=ev-car]:checked').value], box = evVersions.querySelector('div');
